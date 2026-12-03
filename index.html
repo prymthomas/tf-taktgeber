@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TF-Taktgeber</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#111418">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0 auto;max-width:560px;padding:16px;font-family:system-ui,sans-serif;background:#111418;color:#eef}
 button,input,select,textarea{font:inherit;color:inherit;background:#232a33;border:1px solid #3a4452;border-radius:10px;padding:10px}button{cursor:pointer}
@@ -52,4 +53,5 @@ $("songForm").onreset=()=>{edit=null;$("formTitle").textContent="Neues Lied"};
 $("exp").onclick=()=>{$("io").value=JSON.stringify(data);$("io").select();navigator.clipboard?.writeText($("io").value).then(()=>$("msg").textContent="Kopiert.").catch(()=>$("msg").textContent="Bitte manuell kopieren.")};
 $("imp").onclick=()=>{try{const d=JSON.parse($("io").value);if(!valid(d))throw 0;stop();data=d;cur=null;list="";$("msg").textContent="Geladen.";done()}catch(e){$("msg").textContent="Ungültige Daten."}};
 render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>$("msg").textContent="Offline-Modus nicht verfügbar.");
 </script></body></html>
