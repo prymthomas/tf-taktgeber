@@ -12,7 +12,10 @@
     { "id": "s10", "title": "Nimm dein Leben in die Hand", "bpm": 210, "beats": 4 },
     { "id": "s11", "title": "Macht und Gier", "bpm": 200, "beats": 4 },
     { "id": "s12", "title": "Frei sein", "bpm": 185, "beats": 4 },
-    { "id": "s13", "title": "Einzigartig", "bpm": 185, "beats": 4 }
+    { "id": "s13", "title": "Einzigartig", "bpm": 185, "beats": 4 },
+    { "id": "s14", "title": "Du", "bpm": 195, "beats": 4 },
+    { "id": "s15", "title": "Wofür man lebt", "bpm": 135, "beats": 4 },
+    { "id": "s16", "title": "Rock&Roll", "bpm": 205, "beats": 4 }
   ],
   "lists": []
 }
