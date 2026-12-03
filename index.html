@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TF-Taktgeber</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0 auto;max-width:560px;padding:16px;font-family:system-ui,sans-serif;background:#111418;color:#eef}
+button,input,select,textarea{font:inherit;color:inherit;background:#232a33;border:1px solid #3a4452;border-radius:10px;padding:10px}button{cursor:pointer}
+#stage{text-align:center;border-radius:16px;padding:16px;background:#1a2028;position:sticky;top:0}#stage.on{background:#8a5a00}#bpm{font-size:64px;font-weight:700}
+#toggle{width:100%;font-size:22px;background:#1f6f43}.row{display:flex;gap:6px;margin:8px 0;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
+li{list-style:none}ul{padding:0}.song{text-align:left}.sel{border-color:#ffb020}h2{font-size:18px;margin-top:24px}textarea{width:100%;height:100px}
+</style></head><body>
+<div id="stage"><div id="name">Kein Lied gewählt</div><div id="bpm">–</div><div class="row"><button id="prev">◀ Zurück</button><button id="toggle" class="grow">Start</button><button id="next">Weiter ▶</button></div></div>
+<h2>Playlists</h2><div class="row"><select id="lists" class="grow"></select><button id="delList">Löschen</button></div>
+<form id="listForm" class="row"><input id="listName" class="grow" placeholder="Neue Playlist" required><button>Anlegen</button></form>
+<div class="row" id="addRow"><select id="pick" class="grow"></select><button id="add">Zur Playlist</button></div>
+<ul id="songs"></ul>
+<h2 id="formTitle">Neues Lied</h2>
+<form id="songForm"><div class="row"><input id="title" class="grow" placeholder="Titel" required></div><div class="row"><label>BPM <input id="tempo" type="number" min="30" max="300" required style="width:90px"></label><label>Schläge/Takt <input id="beats" type="number" min="1" max="12" value="4" required style="width:70px"></label><button>Speichern</button><button type="reset">Abbrechen</button></div></form>
+<h2>Backup</h2><textarea id="io"></textarea><div class="row"><button id="exp">Daten anzeigen und kopieren</button><button id="imp">Aus Textfeld laden</button></div><div id="msg"></div>
+<script>
+const $=id=>document.getElementById(id),KEY="tf-takt";
+let data={songs:[{id:"s1",title:"Meine Königin",bpm:190,beats:4}],lists:[]},list="",cur=null,edit=null,ctx,timer,nextT,beat;
+const valid=d=>d&&Array.isArray(d.songs)&&Array.isArray(d.lists)&&d.songs.every(s=>typeof s.title=="string"&&s.bpm>=30&&s.bpm<=300&&s.beats>=1&&s.beats<=12)&&d.lists.every(l=>Array.isArray(l.ids));
+try{const d=JSON.parse(localStorage.getItem(KEY));if(valid(d))data=d}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$("msg").textContent="Speichern nicht möglich, bitte Backup nutzen."}};
+const song=id=>data.songs.find(s=>s.id===id),pl=()=>data.lists.find(l=>l.id===list);
+const shown=()=>pl()?pl().ids.map(song).filter(Boolean):data.songs;
+function el(tag,text,fn,cls){const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;if(cls)e.className=cls;return e}
+function render(){
+ $("lists").replaceChildren(new Option("Alle Lieder",""),...data.lists.map(l=>new Option(l.name,l.id)));$("lists").value=list;
+ $("addRow").hidden=!pl();$("delList").hidden=!pl();$("pick").replaceChildren(...data.songs.map(s=>new Option(s.title,s.id)));
+ $("songs").replaceChildren(...shown().map((s,i)=>{const li=el("li","",null,"row");li.append(el("button",s.title+" · "+s.bpm+" BPM",()=>select(s.id,true),"grow song"+(cur===s.id?" sel":"")));
+  if(pl()){li.append(el("button","↑",()=>{const a=pl().ids;if(i){[a[i-1],a[i]]=[a[i],a[i-1]];done()}}),el("button","✕",()=>{pl().ids.splice(i,1);done()}))}
+  else{li.append(el("button","✎",()=>{edit=s.id;$("title").value=s.title;$("tempo").value=s.bpm;$("beats").value=s.beats;$("formTitle").textContent="Lied bearbeiten";$("songForm").scrollIntoView()}),
+   el("button","✕",e=>{const b=e.target;if(b.textContent!="Sicher?"){b.textContent="Sicher?";return}data.songs=data.songs.filter(x=>x.id!==s.id);data.lists.forEach(l=>l.ids=l.ids.filter(x=>x!==s.id));if(cur===s.id){stop();cur=null}done()}))}
+  return li}));
+ const s=song(cur);$("name").textContent=s?s.title:"Kein Lied gewählt";$("bpm").textContent=s?s.bpm:"–";$("toggle").textContent=timer?"Stopp":"Start"}
+function done(){save();render()}
+function click(t,acc){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=acc?1600:1000;g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.06);
+ const my=timer;setTimeout(()=>{if(my!==timer)return;$("stage").classList.add("on");setTimeout(()=>$("stage").classList.remove("on"),80)},Math.max(0,(t-ctx.currentTime)*1000))}
+function stop(){clearInterval(timer);timer=null;if(ctx){ctx.close();ctx=null}$("stage").classList.remove("on")}
+function start(){stop();const s=song(cur);if(!s)return;ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();beat=0;nextT=ctx.currentTime+.1;
+ timer=setInterval(()=>{if(nextT<ctx.currentTime)nextT=ctx.currentTime+.05;while(nextT<ctx.currentTime+.12){click(nextT,beat%s.beats===0);nextT+=60/s.bpm;beat++}},25);
+ navigator.wakeLock?.request("screen").catch(()=>{})}
+function select(id,play){cur=id;if(play)start();render()}
+function step(d){const a=shown();if(!a.length)return;let i=a.findIndex(s=>s.id===cur);i=i<0?0:(i+d+a.length)%a.length;select(a[i].id,!!timer)}
+$("toggle").onclick=()=>{if(timer)stop();else{if(!song(cur))cur=shown()[0]?.id;start()}render()};
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("lists").onchange=e=>{list=e.target.value;render()};
+$("listForm").onsubmit=e=>{e.preventDefault();list="p"+Date.now();data.lists.push({id:list,name:$("listName").value,ids:[]});e.target.reset();done()};
+$("delList").onclick=e=>{const b=e.target;if(b.textContent!="Sicher?"){b.textContent="Sicher?";setTimeout(()=>b.textContent="Löschen",3000);return}data.lists=data.lists.filter(l=>l.id!==list);list="";b.textContent="Löschen";done()};
+$("add").onclick=()=>{if(pl()&&$("pick").value){pl().ids.push($("pick").value);done()}};
+$("songForm").onsubmit=e=>{e.preventDefault();const v={title:$("title").value,bpm:+$("tempo").value,beats:+$("beats").value};if(edit&&song(edit))Object.assign(song(edit),v);else data.songs.push({id:"s"+Date.now(),...v});if(edit===cur&&timer)start();e.target.reset();done()};
+$("songForm").onreset=()=>{edit=null;$("formTitle").textContent="Neues Lied"};
+$("exp").onclick=()=>{$("io").value=JSON.stringify(data);$("io").select();navigator.clipboard?.writeText($("io").value).then(()=>$("msg").textContent="Kopiert.").catch(()=>$("msg").textContent="Bitte manuell kopieren.")};
+$("imp").onclick=()=>{try{const d=JSON.parse($("io").value);if(!valid(d))throw 0;stop();data=d;cur=null;list="";$("msg").textContent="Geladen.";done()}catch(e){$("msg").textContent="Ungültige Daten."}};
+render();
+</script></body></html>
