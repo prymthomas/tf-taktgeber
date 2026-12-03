@@ -53,5 +53,10 @@ $("songForm").onreset=()=>{edit=null;$("formTitle").textContent="Neues Lied"};
 $("exp").onclick=()=>{$("io").value=JSON.stringify(data);$("io").select();navigator.clipboard?.writeText($("io").value).then(()=>$("msg").textContent="Kopiert.").catch(()=>$("msg").textContent="Bitte manuell kopieren.")};
 $("imp").onclick=()=>{try{const d=JSON.parse($("io").value);if(!valid(d))throw 0;stop();data=d;cur=null;list="";$("msg").textContent="Geladen.";done()}catch(e){$("msg").textContent="Ungültige Daten."}};
 render();
+// songs.json ist der gemeinsame Stand: übernommen wird er, sobald sich die Datei geändert hat.
+async function sync(){try{const r=await fetch("songs.json",{cache:"no-cache"});if(!r.ok)return;const t=await r.text();let old;try{old=localStorage.getItem(KEY+"-remote")}catch(e){}
+ if(t===old)return;const d=JSON.parse(t);if(!valid(d)){$("msg").textContent="songs.json ist ungültig.";return}
+ data=d;if(!song(cur)){stop();cur=null}if(!pl())list="";save();try{localStorage.setItem(KEY+"-remote",t)}catch(e){}render();$("msg").textContent="Liederliste aktualisiert."}catch(e){if(e instanceof SyntaxError)$("msg").textContent="songs.json ist ungültig."}}
+if(location.protocol.startsWith("http"))sync();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>$("msg").textContent="Offline-Modus nicht verfügbar.");
 </script></body></html>
