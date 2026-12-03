@@ -1,6 +1,6 @@
 {
   "songs": [
-    { "id": "s1", "title": "Meine Königin", "bpm": 190, "beats": 4 }
+    { "id": "s1", "title": "Meine Königin", "bpm": 190, "beats": 4 },
     { "id": "s2", "title": "Wir sind wieder da", "bpm": 180, "beats": 4 }
   ],
   "lists": []
