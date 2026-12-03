@@ -1,7 +1,18 @@
 {
   "songs": [
     { "id": "s1", "title": "Meine Königin", "bpm": 190, "beats": 4 },
-    { "id": "s2", "title": "Wir sind wieder da", "bpm": 180, "beats": 4 }
+    { "id": "s2", "title": "Wir sind wieder da", "bpm": 180, "beats": 4 },
+    { "id": "s3", "title": "Komm mit uns", "bpm": 190, "beats": 4 },
+    { "id": "s4", "title": "Wenn die Erinnerung vergeht", "bpm": 210, "beats": 4 },
+    { "id": "s5", "title": "Dächer dieser Stadt", "bpm": 130, "beats": 4 },
+    { "id": "s6", "title": "Sommer nur f+r mich", "bpm": 185, "beats": 4 },
+    { "id": "s7", "title": "Himmel oder Hölle", "bpm": 185, "beats": 4 },
+    { "id": "s8", "title": "Abschiedsbrief", "bpm": 140, "beats": 4 },
+    { "id": "s9", "title": "Lass das Feuer wieder brennen", "bpm": 185, "beats": 4 },
+    { "id": "s10", "title": "Nimm dein Leben in die Hand", "bpm": 210, "beats": 4 },
+    { "id": "s11", "title": "Macht und Gier", "bpm": 200, "beats": 4 },
+    { "id": "s12", "title": "Frei sein", "bpm": 185, "beats": 4 },
+    { "id": "s13", "title": "Einzigartig", "bpm": 185, "beats": 4 },
   ],
   "lists": []
 }
