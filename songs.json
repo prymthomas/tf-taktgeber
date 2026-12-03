@@ -19,6 +19,6 @@
     { "id": "s17", "title": "Wieder vereint", "bpm": 180, "beats": 4 }
   ],
   "lists": [
-    { "id": "p1", "name": "Fürstfest", "ids": ["s2", "s13", "s14", "s11"] }
+    { "id": "p1", "name": "Kuba", "ids": ["s2", "s13", "s11", "s14", "s17", "s10", "s1", "s8", "s15", "s16"] }
   ]
 }
