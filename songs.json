@@ -15,7 +15,8 @@
     { "id": "s13", "title": "Einzigartig", "bpm": 185, "beats": 4 },
     { "id": "s14", "title": "Du", "bpm": 195, "beats": 4 },
     { "id": "s15", "title": "Wofür man lebt", "bpm": 135, "beats": 4 },
-    { "id": "s16", "title": "Rock&Roll", "bpm": 205, "beats": 4 }
+    { "id": "s16", "title": "Rock&Roll", "bpm": 205, "beats": 4 },
+    { "id": "s17", "title": "Wieder vereint", "bpm": 180, "beats": 4 }
   ],
   "lists": [
     { "id": "p1", "name": "Fürstfest", "ids": ["s2", "s13", "s14", "s11"] }
