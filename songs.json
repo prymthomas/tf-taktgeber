@@ -17,5 +17,7 @@
     { "id": "s15", "title": "Wofür man lebt", "bpm": 135, "beats": 4 },
     { "id": "s16", "title": "Rock&Roll", "bpm": 205, "beats": 4 }
   ],
-  "lists": []
+  "lists": [
+    { "id": "p1", "name": "Fürstfest", "ids": ["s2", "s13", "14", "s11"] }
+  ]
 }
